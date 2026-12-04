@@ -138,3 +138,82 @@ int main() {
   cout << "Peek: " << q.peek() << "\n";     // 20
   return 0;
 }
+
+
+// Implementing Queue using stack
+
+// Approach - 1 : push takes too much time for high number of push operations!
+class MyQueueA1 {
+  public:
+    stack<int> st1,st2;
+
+    MyQueueA1() {
+      // No neeeed
+    }
+    
+    // T = O(2 * n)
+    // S = O(2 * dynamic size)
+    void push(int x) {
+      while(!st1.empty()) {
+        st2.push(st1.top());
+        st1.pop();
+      }
+      st1.push(x);
+
+      while(!st2.empty()) {
+        st1.push(st2.top());
+        st2.pop();
+      }
+    }
+    
+    int pop() {
+      int x = st1.top();
+      st1.pop();
+      return x;
+    }
+    
+    int peek() {
+      return st1.top();
+    }
+    
+    bool empty() {
+      return st1.empty();
+    }
+};
+
+
+// Approach - 2 : push is less expensive now and pop and peek operations are more expensive than normal
+class MyQueueA2 {
+  public:
+    stack<int> st1,st2;
+
+    MyQueueA2() {
+      // No neeeed
+    }
+    
+    void push(int x) {
+      st1.push(x);
+    }
+    
+    int pop() {
+      int x = peek();
+      st2.pop();
+      
+      return x;
+    }
+    
+    int peek() {
+      if (st2.empty()) {
+        while (!st1.empty()) {
+          st2.push(st1.top());
+          st1.pop();
+        }
+      }
+
+      return st2.top();
+    }
+    
+    bool empty() {
+      return st1.empty() && st2.empty();
+    }
+};
